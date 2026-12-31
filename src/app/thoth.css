@@ -1,0 +1,216 @@
+/*! thoth.css 0.1.0 (2026-12-31). MIT License, Copyright (c) 2026 jamescw116.
+   Generated: changes made here are lost with the next version. */
+.thoth {
+  --thoth-danger: light-dark(#b3261e, #ff9d94);
+  --thoth-shadow: 0 6px 24px light-dark(rgb(20 30 50 / 0.16), rgb(0 0 0 / 0.5));
+  --thoth-backdrop: light-dark(rgb(20 30 50 / 0.4), rgb(0 0 0 / 0.6));
+}
+:where([class*="thoth-"]) { box-sizing: border-box; }
+.thoth-icon { flex: none; display: block; }
+.thoth-md { --thoth-height: var(--thoth-md); --thoth-space: 12px; }
+.thoth-lg { --thoth-height: var(--thoth-lg); --thoth-space: 16px; font-size: 1.0625em; }
+:where(.thoth-button, .thoth-input, .thoth-tablist :is(button, a)):focus-visible { outline: 2px solid var(--thoth-focus); outline-offset: 1px; }
+.thoth-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: var(--thoth-height); margin: 0; padding: 0 var(--thoth-space);
+  border: 1px solid var(--thoth-line-strong); border-radius: var(--thoth-radius); background: var(--thoth-raised); color: var(--thoth-text);
+  font-family: inherit; font-weight: inherit; line-height: 1.3; text-decoration: none; white-space: nowrap; cursor: pointer;
+}
+.thoth-button:not(.thoth-lg) { font-size: inherit; }
+.thoth-button[aria-pressed="true"], .thoth-button[aria-expanded="true"] { background: var(--thoth-accent-soft); }
+@media (hover: hover) { .thoth-button:hover { background: var(--thoth-accent-soft); } }
+.thoth-button[aria-pressed="true"] { border-color: var(--thoth-accent-ink, var(--thoth-accent)); color: var(--thoth-accent-soft-text, var(--thoth-accent-ink, var(--thoth-accent))); }
+.thoth-button-primary { border-color: var(--thoth-accent); background: var(--thoth-accent); color: var(--thoth-accent-text); }
+.thoth-button-primary[aria-expanded="true"] { background: color-mix(in srgb, var(--thoth-accent) 88%, var(--thoth-text)); }
+@media (hover: hover) { .thoth-button-primary:hover { background: color-mix(in srgb, var(--thoth-accent) 88%, var(--thoth-text)); } }
+.thoth-button-quiet { border-color: transparent; background: transparent; color: var(--thoth-accent-ink, var(--thoth-accent)); }
+.thoth-button-quiet:where([aria-expanded="true"]):where(:not(:disabled)) { color: var(--thoth-accent-soft-text, var(--thoth-accent-ink, var(--thoth-accent))); }
+@media (hover: hover) { .thoth-button-quiet:where(:hover):where(:not(:disabled)) { color: var(--thoth-accent-soft-text, var(--thoth-accent-ink, var(--thoth-accent))); } }
+.thoth-icon-button { flex: none; width: var(--thoth-height); padding: 0; }
+.thoth-icon-button.thoth-button-quiet { color: inherit; }
+.thoth-button:disabled, .thoth-button[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; }
+.thoth-button[aria-busy="true"] { cursor: progress; }
+.thoth-input::-webkit-calendar-picker-indicator { cursor: pointer; }
+.thoth-input {
+  width: 100%; min-width: 0; min-height: var(--thoth-height); margin: 0; padding: 0 8px; border: 1px solid var(--thoth-line-strong); border-radius: var(--thoth-radius);
+  background: var(--thoth-raised); color: var(--thoth-text); font-family: inherit; font-weight: inherit; line-height: 1.3;
+}
+@supports (-webkit-touch-callout: none) {
+  .thoth-input:is([type="date"], [type="datetime-local"], [type="time"]) { -webkit-appearance: none; appearance: none; }
+  .thoth-input::-webkit-date-and-time-value { margin: 0; text-align: start; }
+  .thoth-input:is([type="date"], [type="datetime-local"], [type="time"]) { padding-inline-end: 30px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b8798' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'/%3E%3C/svg%3E"); background-position: right 8px center; background-size: 16px; background-repeat: no-repeat; }
+  .thoth-input[type="time"] { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237b8798' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16M12 8v4l3 2'/%3E%3C/svg%3E"); }
+}
+.thoth-input:not(.thoth-lg) { font-size: inherit; }
+.thoth-input::placeholder { color: var(--thoth-muted); opacity: 1; }
+.thoth-input:disabled, .thoth-input[readonly] { background: var(--thoth-surface); color: var(--thoth-muted); }
+.thoth-input:disabled { cursor: not-allowed; }
+.thoth-input[aria-invalid="true"] { border-color: var(--thoth-danger); }
+@media (pointer: coarse) { .thoth-input.thoth-input { font-size: max(16px, 1em); } }
+.thoth-dialog {
+  width: min(var(--thoth-dialog-width), calc(100vw - 32px)); max-width: none; max-height: calc(var(--thoth-seen, 100dvh) - 32px); inset-block: var(--thoth-above, 0px) var(--thoth-below, 0px); margin: auto; padding: 0;
+  border: 1px solid var(--thoth-line); border-radius: calc(var(--thoth-radius) + 4px); background: var(--thoth-raised); color: var(--thoth-text); box-shadow: var(--thoth-shadow);
+}
+.thoth-dialog-sm { --thoth-dialog-width: 420px; }
+.thoth-dialog:focus { outline: none; }
+.thoth-dialog::backdrop { background: var(--thoth-backdrop); }
+html:has(.thoth-dialog:modal) { overflow: hidden; }
+.thoth-dialog[open], .thoth-dialog-frame { display: flex; flex-direction: column; }
+.thoth-dialog-frame { flex: 1 1 auto; min-height: 0; }
+.thoth-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--thoth-line); }
+.thoth-dialog-head h2 { margin: 0; font: inherit; font-size: 1.1em; font-weight: 600; overflow-wrap: anywhere; }
+.thoth-dialog-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-height: 0; padding: 16px; overflow: auto; }
+@media (max-width: 640px) {
+  .thoth-dialog.thoth-dialog-sheet { height: fit-content; max-height: calc(var(--thoth-seen, 100dvh) * 0.9); width: 100%; margin: auto 0 0; border-width: 1px 0 0; border-radius: 12px 12px 0 0; animation: thoth-rise 0.2s ease-out; }
+}
+@keyframes thoth-rise { from { translate: 0 60px; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .thoth-dialog.thoth-dialog { animation: none; } }
+.thoth-tabbar { display: flex; border-bottom: 1px solid var(--thoth-line); }
+.thoth-tablist { display: flex; flex: 1 1 0; gap: 2px; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.thoth-tablist :is(button, a, :where(span[role="link"])) { display: inline-flex; align-items: center; box-sizing: border-box; text-decoration: none; }
+.thoth-tablist :is(button, a, :where(span[role="link"])) { flex: none; min-height: var(--thoth-md); margin: 0; padding: 0 10px; border: 0; border-bottom: 2px solid transparent; border-radius: 0; background: none; color: var(--thoth-muted); font: inherit; white-space: nowrap; cursor: pointer; }
+@media (hover: hover) { .thoth-tablist :is(button, a):hover { color: var(--thoth-text); } }
+.thoth-tablist :is([aria-selected="true"], [aria-current]) { border-bottom-color: var(--thoth-accent-ink, var(--thoth-accent)); color: var(--thoth-text); font-weight: 600; }
+.thoth-tablist :is(button, a):focus-visible { outline-offset: -2px; }
+.thoth-tablist :is(:disabled, [aria-disabled]) { opacity: 0.55; cursor: not-allowed; }
+.thoth-tabpanel { padding-top: 12px; }
+/* The colours: the green of the cross on the back of the cards, quiet, so that the cards are what is seen */
+.thoth {
+  --thoth-text: light-dark(#1b2420, #e9ebe4); --thoth-muted: light-dark(#5a675f, #a2afa7); --thoth-surface: light-dark(#eff2ed, #0d1311); --thoth-raised: light-dark(#fff, #161e1a); --thoth-line: light-dark(#d7ded7, #2a3630); --thoth-line-strong: light-dark(#7f8d85, #6b7c74);
+  --thoth-accent: light-dark(#2a6350, #8fcdb2); --thoth-accent-text: light-dark(#fff, #0a1f17); --thoth-accent-soft: light-dark(#e1eee7, #20342b); --thoth-accent-soft-text: light-dark(#1d4a3b, #b5e3cf); --thoth-focus: light-dark(#2a6350, #b5e3cf);
+  --thoth-radius: 8px; --thoth-md: 36px; --thoth-lg: 44px;
+  /* As high as the cards can be without the page having to scroll */
+  --thoth-high: max(360px, 100dvh - 142px);
+  color-scheme: light dark; box-sizing: border-box; min-height: 100dvh; background: var(--thoth-surface); color: var(--thoth-text); font: 15px/1.5 system-ui, sans-serif; container-type: inline-size;
+}
+.thoth[data-scheme="light"] { color-scheme: light; }
+.thoth[data-scheme="dark"] { color-scheme: dark; }
+.thoth-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.thoth-page { display: grid; grid-template: "brand of tools" 40px "side main main" auto / clamp(264px, 18cqi, 340px) minmax(0, 1fr) auto; gap: 12px clamp(20px, 2cqi, 44px); padding: 10px clamp(20px, 2.2cqi, 56px) 16px; }
+.thoth-brand { grid-area: brand; display: flex; align-items: center; gap: 9px; font-size: 1.15em; font-weight: 650; }
+.thoth-brand > .thoth-icon { width: 24px; height: 24px; color: var(--thoth-accent); }
+.thoth-tools { grid-area: tools; display: flex; align-items: center; gap: 4px; }
+.thoth-tools > :last-child { margin-inline-end: -10px; }
+.thoth-of { grid-area: of; display: flex; align-items: center; gap: 6px 16px; min-width: 0; }
+.thoth-of > h1 { margin: 0; font-size: 1.5em; font-weight: 600; }
+.thoth-turn { display: flex; flex: none; align-items: center; color: var(--thoth-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* Which spread, and what to do with it */
+.thoth-side { grid-area: side; align-self: start; padding: 14px 12px 16px; border: 1px solid var(--thoth-line); border-radius: 14px; background: var(--thoth-raised); }
+.thoth-spreads { display: grid; gap: 2px; min-width: 0; margin: 0; padding: 0; border: 0; }
+.thoth-spread { position: relative; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 12px; min-height: 44px; padding: 4px 10px; border-radius: 8px; cursor: pointer; }
+.thoth-spread > input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.thoth-spread > svg { width: 40px; height: 28px; color: var(--thoth-line-strong); }
+.thoth-spread > small { color: var(--thoth-muted); font-size: 0.87em; font-variant-numeric: tabular-nums; }
+.thoth-spread:has(:checked) { background: var(--thoth-accent-soft); color: var(--thoth-accent-soft-text); font-weight: 600; }
+.thoth-spread:has(:checked) > svg { color: var(--thoth-accent); }
+.thoth-spread:has(:checked) > small { color: inherit; }
+.thoth-spread:has(:focus-visible) { outline: 2px solid var(--thoth-focus); outline-offset: 1px; }
+@media (hover: hover) { .thoth-spread:hover:not(:has(:checked)) { background: var(--thoth-surface); } }
+.thoth-do { display: flex; gap: 6px; margin-top: 14px; padding-inline: 4px; }
+.thoth-do > :first-child { flex: 1; font-weight: 600; }
+/* The cards. One is as wide as the columns and the height allow; `--cols` and `--rows` come with the spread, those with -s are for a narrow page */
+.thoth-main { grid-area: main; min-width: 0; }
+.thoth-tabpanel { container-type: inline-size; }
+.thoth-cards {
+  --c: var(--cols); --r: var(--rows); --gap: 20px; --row: 14px; --least: 88px; --under: 46px;
+  --card: min(320px, (100cqi - (var(--c) - 1) * var(--gap)) / var(--c), max(var(--least), ((var(--thoth-high) - (var(--r) - 1) * var(--row)) / var(--r) - var(--under)) * 0.672));
+  display: grid; grid-template-columns: repeat(var(--c), minmax(0, max(var(--card), 9em))); place-content: center; gap: var(--row) var(--gap); min-height: var(--thoth-high); margin: 0; padding: 0; list-style: none;
+}
+.thoth-place { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.thoth-place > p { box-sizing: border-box; width: 100%; height: var(--under); margin: 0; padding-top: 5px; overflow: hidden; font-size: 13px; line-height: 1.4; text-align: center; }
+.thoth-place > p > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thoth-place > p > b { color: var(--thoth-muted); font-weight: 400; }
+.thoth-place > p > span { font-weight: 600; }
+/* The houses go round as in a chart, the first at the left: each row begins half a card below the one before */
+@media (orientation: portrait), (height > 500px) {
+@container (width >= 700px) {
+  .thoth-cards[data-wheel] { --row: 0px; --least: 60px; grid-auto-rows: calc((var(--card) / 0.672 + var(--under)) / 2); }
+  .thoth-cards[data-wheel] > .thoth-place { grid-area: calc(var(--y) + 1) / calc(var(--x) + 1) / span 2; }
+}
+}
+.thoth-card { display: block; flex: none; width: var(--card); aspect-ratio: 344 / 512; margin: 0; padding: 0; border: 0; border-radius: 5% / 3.4%; background: none; perspective: 900px; cursor: zoom-in; }
+.thoth-card:disabled { cursor: default; }
+.thoth-card:focus-visible { outline: 3px solid var(--thoth-focus); outline-offset: 3px; }
+.thoth-faces { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; }
+.thoth-faces > img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 5% / 3.4%; box-shadow: 0 2px 8px rgb(0 0 0 / 0.28); -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.thoth-faces > img + img { transform: rotateY(180deg); }
+.thoth-faces[data-turned] { transform: rotateY(180deg); }
+.thoth-faces[data-fresh] { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--i) * 70ms); }
+@media (hover: hover) { .thoth-card:not(:disabled):hover img { box-shadow: 0 6px 18px rgb(0 0 0 / 0.4); } }
+@media (prefers-reduced-motion: reduce) { .thoth-faces[data-fresh] { transition: none; } }
+.thoth-empty { display: grid; place-content: center; justify-items: center; gap: 18px; min-height: var(--thoth-high); color: var(--thoth-muted); text-align: center; text-wrap: balance; }
+.thoth-empty > img { width: 130px; height: auto; opacity: 0.35; }
+.thoth-empty > p { max-width: 20em; margin: 0; }
+/* One card, as large as it can be */
+.thoth-view { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: rgb(8 12 10 / 0.88); color: #eef0ea; }
+.thoth-view:focus { outline: none; }
+.thoth-view .thoth-button { color: inherit; }
+.thoth-view::backdrop { background: none; }
+.thoth-view-in { display: grid; grid-template: "back card on" minmax(0, 1fr) "text text text" auto / 64px minmax(0, 1fr) 64px; align-items: center; justify-items: center; box-sizing: border-box; height: 100%; padding: 20px 0; }
+.thoth-view-in > img { grid-area: card; width: auto; max-width: 100%; height: min(100%, 880px); min-height: 0; object-fit: contain; }
+.thoth-view-in > p { grid-area: text; margin: 0; padding-top: 12px; text-align: center; }
+.thoth-view-in > p > * { display: block; }
+.thoth-view-in > p > span { font-size: 1.2em; font-weight: 600; }
+.thoth-view-in > [data-to="back"] { grid-area: back; }
+.thoth-view-in > [data-to="on"] { grid-area: on; }
+.thoth-view .thoth-close { position: absolute; inset-block-start: 10px; inset-inline-end: 10px; }
+@media (hover: hover) { .thoth-view .thoth-button:hover:not(:disabled) { background: rgb(255 255 255 / 0.14); color: inherit; } }
+.thoth-view .thoth-button:focus-visible { outline-color: #fff; }
+/* Passing a reading on */
+.thoth-share { display: grid; gap: 14px; }
+.thoth-share > p { margin: 0; color: var(--thoth-muted); }
+.thoth-link { display: flex; gap: 6px; }
+.thoth-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+/* The reading as text */
+.thoth-text { display: grid; justify-items: start; gap: 12px; max-width: 34em; }
+.thoth-text > pre { box-sizing: border-box; width: 100%; margin: 0; padding: 14px 16px; border: 1px solid var(--thoth-line); border-radius: 12px; background: var(--thoth-raised); font: inherit; line-height: 1.75; white-space: pre-wrap; user-select: text; }
+/* Phones come first: the spreads in one line that slides, and the buttons where the thumb is */
+@media (orientation: portrait), (height > 500px) {
+@container (width < 700px) {
+  .thoth-page { --thoth-high: max(300px, 100dvh - 234px); box-sizing: border-box; min-height: 100dvh; grid-template: "brand tools" 40px "side side" auto "main main" 1fr "do do" calc(64px + env(safe-area-inset-bottom)) / minmax(0, 1fr) auto; gap: 6px; padding: 6px 14px 0; }
+  .thoth-side { display: contents; }
+  .thoth-spreads { grid-area: side; display: flex; gap: 6px; margin-inline: -14px; padding: 2px 14px; overflow-x: auto; scrollbar-width: none; }
+  .thoth-spreads::-webkit-scrollbar { display: none; }
+  .thoth-spread { flex: none; grid-template-columns: auto auto; gap: 8px; padding: 4px 12px 4px 8px; border: 1px solid var(--thoth-line); background: var(--thoth-raised); }
+  .thoth-spread > svg { width: 30px; height: 22px; }
+  .thoth-spread > small, .thoth-of { display: none; }
+  .thoth-tablist > button { min-height: 44px; padding-inline: 14px; }
+  .thoth-cards { --c: var(--cols-s); --r: var(--rows-s); --gap: 10px; --row: 8px; --least: 100px; }
+  .thoth-cards[data-last] > :last-child { grid-column: 2; }
+  .thoth-place > p { font-size: 12px; }
+  .thoth-text > button { width: 100%; }
+  /* It can stick anywhere in the page, and ends in the row that is kept free for it */
+  .thoth-do { grid-area: 1 / 1 / -1 / -1; align-self: end; position: sticky; inset-block-end: 0; z-index: 1; margin: 0 -14px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--thoth-line); background: var(--thoth-raised); }
+  .thoth-view-in { grid-template: "card card" minmax(0, 1fr) "text text" auto "back on" auto / 1fr 1fr; padding: 56px 12px calc(14px + env(safe-area-inset-bottom)); row-gap: 6px; }
+  .thoth-view-in > .thoth-button { width: 100%; }
+}
+}
+/* A phone on its side: the cards have all of its height, the spreads are at the left and the buttons under the right thumb */
+@media (orientation: landscape) and (height <= 500px) {
+  .thoth-page { --thoth-high: calc(100dvh - 16px - env(safe-area-inset-bottom)); box-sizing: border-box; min-height: 100dvh; grid-template: "side panel do" 1fr "side panel tabs" auto / 52px minmax(0, 1fr) 116px; gap: 6px 12px; padding: 8px max(10px, env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left)); }
+  .thoth-brand, .thoth-tools, .thoth-of { display: none; }
+  .thoth-side, .thoth-main { display: contents; }
+  .thoth-spreads, .thoth-do, .thoth-tabbar { position: sticky; }
+  .thoth-spreads { grid-area: side; align-self: start; inset-block-start: 8px; align-content: start; max-height: var(--thoth-high); overflow-y: auto; scrollbar-width: none; }
+  .thoth-spreads::-webkit-scrollbar { display: none; }
+  .thoth-spread { grid-template-columns: 1fr; justify-items: center; padding: 4px; }
+  .thoth-spread > svg { width: 34px; height: 24px; }
+  .thoth-spread > :is(span, small) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .thoth-do { grid-area: do; align-self: start; inset-block-start: 8px; flex-direction: column; margin: 0; padding: 0; }
+  .thoth-do > :first-child { flex: none; }
+  .thoth-do > .thoth-button { padding-inline: 6px; }
+  .thoth-tabbar { grid-area: tabs; align-self: end; inset-block-end: calc(8px + env(safe-area-inset-bottom)); flex-direction: column-reverse; border: 0; }
+  .thoth-tablist { flex: none; }
+  .thoth-tablist > button { flex: 1; justify-content: center; min-height: 44px; padding-inline: 4px; }
+  .thoth-turn { justify-content: space-between; }
+  .thoth-tabpanel { grid-area: panel; min-width: 0; padding: 0; }
+  .thoth-cards { --gap: 12px; --row: 10px; --least: 72px; --under: 42px; grid-template-columns: repeat(var(--c), minmax(0, max(var(--card), 7em))); }
+  .thoth-cards[data-wheel] { --c: 6; --r: 2; }
+  /* Six or seven beside each other: a long name has two lines */
+  .thoth-cards:is([data-wheel], [data-last]) { --gap: 6px; --row: 4px; --under: 54px; }
+  .thoth-cards:is([data-wheel], [data-last]) > .thoth-place > p { font-size: 11.5px; line-height: 1.35; }
+  .thoth-cards:is([data-wheel], [data-last]) > .thoth-place > p > span { white-space: normal; }
+  .thoth-place > p { padding-top: 3px; font-size: 12px; }
+  .thoth-empty > img { width: 90px; }
+  .thoth-view-in { grid-template: "back card text on" minmax(0, 1fr) / 56px auto minmax(7em, 12em) 56px; justify-content: center; gap: 0 12px; padding: 8px; }
+  .thoth-view-in > p { padding: 0; text-align: start; }
+}
