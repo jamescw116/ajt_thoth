@@ -1,32 +1,26 @@
 "use client"
 
+import { fnKeep, fnRecall } from "../lib/memory";
+import { useWords } from "../lib/words";
 import Icon from "./Icon";
 
 export const Schemes = ["system", "light", "dark"] as const;
 export type TScheme = typeof Schemes[number];
 
-const Look = { system: ["screen", "as the system"], light: ["sun", "light"], dark: ["moon", "dark"] } as const;
+const Look = { system: "screen", light: "sun", dark: "moon" } as const;
 
-// It is only forgotten when the browser does not allow to keep it
-export const fnLoadScheme = (): TScheme => {
-    try {
-        return Schemes.find((v) => v === localStorage.getItem("thoth.scheme")) ?? "system";
-    }
-    catch {
-        return "system";
-    }
-}
+export const fnLoadScheme = (): TScheme => Schemes.find((v) => v === fnRecall("scheme")) ?? "system";
 
 const SchemeButton: React.FC<{ value: TScheme, fnOnChange: (scheme: TScheme) => void }> = ({ value, fnOnChange }) => {
-    const label = `Light or dark: ${Look[value][1]}`;
+    const label = useWords().scheme[value];
 
     return <button type="button" className="thoth-button thoth-button-quiet thoth-md thoth-icon-button" aria-label={label} title={label}
         onClick={() => {
             const next = Schemes[(Schemes.indexOf(value) + 1) % Schemes.length];
-            try { localStorage.setItem("thoth.scheme", next); } catch { /* See above */ }
+            fnKeep("scheme", next);
             fnOnChange(next);
         }}
-    ><Icon name={Look[value][0]} /></button>
+    ><Icon name={Look[value]} /></button>
 }
 
 export default SchemeButton;

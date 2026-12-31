@@ -3,8 +3,8 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 
-import { fnCardImg, fnCardName } from "../lib/cards";
-import { TPlace } from "../lib/spreads";
+import { fnCardImg } from "../lib/cards";
+import { TPlace, useWords } from "../lib/words";
 import Icon from "./Icon";
 
 /** One card, as large as it can be. A swipe or an arrow key goes to the next. */
@@ -15,7 +15,8 @@ const View: React.FC<{
 }> = ({ places, idx, fnSetIdx }) => {
     const ref = useRef<HTMLDialogElement>(null);
     const from = useRef<{ x: number, y: number } | undefined>(undefined);
-    const { name, card } = places[idx];
+    const { name, card, cardName } = places[idx];
+    const words = useWords();
 
     const fnGo = (step: number) => { if (places[idx + step]) { fnSetIdx(idx + step); } };
 
@@ -27,7 +28,7 @@ const View: React.FC<{
         return () => dialog?.close();
     }, []);
 
-    return <dialog ref={ref} className="thoth-view" tabIndex={-1} aria-label={`${name}: ${fnCardName(card)}`}
+    return <dialog ref={ref} className="thoth-view" tabIndex={-1} aria-label={`${name}: ${cardName}`}
         onCancel={(e) => { e.preventDefault(); fnSetIdx(undefined); }}
         onKeyDown={(e) => { if (e.key === "ArrowLeft") { fnGo(-1); } if (e.key === "ArrowRight") { fnGo(1); } }}
         onTouchStart={(e) => { from.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : undefined; }}
@@ -46,17 +47,17 @@ const View: React.FC<{
     >
         <div className="thoth-view-in" onClick={(e) => { if (!(e.target as HTMLElement).closest("button")) { fnSetIdx(undefined); } }}>
             <Image src={fnCardImg(card)} alt="" width={344} height={512} unoptimized priority />
-            <p aria-live="polite"><b>{name}</b><span>{fnCardName(card)}</span></p>
+            <p aria-live="polite"><b>{name}</b><span>{cardName}</span></p>
             {places.length > 1 && <>
-                <button type="button" data-to="back" className="thoth-button thoth-button-quiet thoth-lg" aria-label="Previous card"
+                <button type="button" data-to="back" className="thoth-button thoth-button-quiet thoth-lg" aria-label={words.previousCard}
                     disabled={idx === 0} onClick={() => fnGo(-1)}
                 ><Icon name="back" /></button>
-                <button type="button" data-to="on" className="thoth-button thoth-button-quiet thoth-lg" aria-label="Next card"
+                <button type="button" data-to="on" className="thoth-button thoth-button-quiet thoth-lg" aria-label={words.nextCard}
                     disabled={idx === places.length - 1} onClick={() => fnGo(1)}
                 ><Icon name="on" /></button>
             </>}
         </div>
-        <button type="button" className="thoth-button thoth-button-quiet thoth-lg thoth-icon-button thoth-close" aria-label="Close"
+        <button type="button" className="thoth-button thoth-button-quiet thoth-lg thoth-icon-button thoth-close" aria-label={words.close}
             onClick={() => fnSetIdx(undefined)}
         ><Icon name="close" /></button>
     </dialog>

@@ -1,4 +1,4 @@
-import { CardName } from "./cards";
+import { CardCnt } from "./cards";
 
 const fnShuffleRiffle = (oDeck: Array<number>): Array<number> => {
     const dkLenDec = Math.floor(oDeck.length / 10);
@@ -59,4 +59,4 @@ export const fnShuffle = (oDeck: Array<number>, riffle: number = 10, overhand: n
     return nDeck
 }
 
-export const fnNewDeck = (): Array<number> => fnShuffle(CardName.map((_, i) => i + 1));
+export const fnNewDeck = (): Array<number> => fnShuffle(Array.from({ length: CardCnt }, (_, i) => i + 1));

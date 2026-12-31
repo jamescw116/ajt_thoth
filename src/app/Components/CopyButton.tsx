@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 
+import { useWords } from "../lib/words";
 import Icon from "./Icon";
 
 const CopyButton: React.FC<{
@@ -9,6 +10,7 @@ const CopyButton: React.FC<{
     , label: string
     , primary?: boolean
 }> = ({ text, label, primary }) => {
+    const { copied, copyFailed } = useWords();
     const [state, setState] = useState<"" | "done" | "failed">("");
 
     useEffect(() => {
@@ -28,7 +30,7 @@ const CopyButton: React.FC<{
 
     return <button type="button" className={`thoth-button thoth-lg ${primary ? "thoth-button-primary" : ""}`} onClick={fnCopy}>
         <Icon name={state === "done" ? "done" : "copy"} />
-        <span aria-live="polite">{state === "done" ? "Copied" : state === "failed" ? "Select the text to copy it" : label}</span>
+        <span aria-live="polite">{state === "done" ? copied : state === "failed" ? copyFailed : label}</span>
     </button>
 }
 

@@ -1,12 +1,12 @@
-import { CardName, fnCardName } from "./cards";
+import { CardCnt } from "./cards";
 import { fnNewDeck } from "./shuffle";
-import { fnPlaces, SpreadKeys, Spreads, TReading } from "./spreads";
+import { SpreadKeys, Spreads, TReading } from "./spreads";
 
 /** The address that shows a reading again. */
 export const fnLink = (reading: TReading): string => (
     `${window.location.origin}${window.location.pathname}`
     + `?s=${reading.spread}`
-    + `&d=${fnPlaces(reading).map(({ card }) => card).join(",")}`
+    + `&d=${reading.deck.slice(0, reading.spread === "Free" ? reading.picked : Spreads[reading.spread].cnt).join(",")}`
     + `&p=${reading.picked}`
 );
 
@@ -15,8 +15,8 @@ export const fnFromLink = (params: { get: (name: string) => string | null }): TR
     const spread = SpreadKeys.find((key) => key === params.get("s"));
     const cards = (params.get("d") ?? "").split(",").map(Number);
 
-    if (spread === undefined || cards.some((card) => !Number.isInteger(card) || card < 1 || card > CardName.length)
-        || new Set(cards).size !== cards.length || cards.length < Spreads[spread].names.length
+    if (spread === undefined || cards.some((card) => !Number.isInteger(card) || card < 1 || card > CardCnt)
+        || new Set(cards).size !== cards.length || cards.length < Spreads[spread].cnt
     ) {
         return undefined;
     }
@@ -31,15 +31,4 @@ export const fnFromLink = (params: { get: (name: string) => string | null }): TR
         , shown: true
         , picked: spread !== "Free" ? 0 : picked >= 1 && picked <= cards.length ? Math.floor(picked) : cards.length
     };
-}
-
-/** The reading in words, to ask somebody or an AI about it. */
-export const fnText = (reading: TReading): string => {
-    const places = fnPlaces(reading);
-
-    return [
-        `Thoth Tarot - ${Spreads[reading.spread].title} (${places.length} card${places.length === 1 ? "" : "s"})`
-        , ""
-        , ...places.map(({ name, card }) => `${name}: ${fnCardName(card)}`)
-    ].join("\n");
 }

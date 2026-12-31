@@ -1,4 +1,4 @@
-/*! thoth.css 0.1.0 (2026-12-31). MIT License, Copyright (c) 2026 jamescw116.
+/*! thoth.css 0.2.1 (2026-12-31). MIT License, Copyright (c) 2026 jamescw116.
    Generated: changes made here are lost with the next version. */
 .thoth {
   --thoth-danger: light-dark(#b3261e, #ff9d94);
@@ -45,6 +45,12 @@
 .thoth-input:disabled, .thoth-input[readonly] { background: var(--thoth-surface); color: var(--thoth-muted); }
 .thoth-input:disabled { cursor: not-allowed; }
 .thoth-input[aria-invalid="true"] { border-color: var(--thoth-danger); }
+.thoth-select { position: relative; display: block; }
+.thoth-select select { padding-inline-end: 32px; appearance: none; text-overflow: ellipsis; cursor: pointer; }
+.thoth-select :is(option, optgroup) { background: var(--thoth-raised); color: var(--thoth-text); }
+.thoth-select option:disabled { color: var(--thoth-muted); }
+.thoth-select .thoth-icon { position: absolute; inset-block: 0; inset-inline-end: 9px; margin-block: auto; pointer-events: none; }
+.thoth-select select:disabled + .thoth-icon { color: var(--thoth-muted); }
 @media (pointer: coarse) { .thoth-input.thoth-input { font-size: max(16px, 1em); } }
 .thoth-dialog {
   width: min(var(--thoth-dialog-width), calc(100vw - 32px)); max-width: none; max-height: calc(var(--thoth-seen, 100dvh) - 32px); inset-block: var(--thoth-above, 0px) var(--thoth-below, 0px); margin: auto; padding: 0;
@@ -105,8 +111,9 @@ html:has(.thoth-dialog:modal) { overflow: hidden; }
 .thoth-spread:has(:checked) > small { color: inherit; }
 .thoth-spread:has(:focus-visible) { outline: 2px solid var(--thoth-focus); outline-offset: 1px; }
 @media (hover: hover) { .thoth-spread:hover:not(:has(:checked)) { background: var(--thoth-surface); } }
-.thoth-do { display: flex; gap: 6px; margin-top: 14px; padding-inline: 4px; }
-.thoth-do > :first-child { flex: 1; font-weight: 600; }
+.thoth-do { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; padding-inline: 4px; }
+.thoth-do > .thoth-button { flex: 1; padding-inline: 6px; }
+.thoth-do > :first-child { flex-basis: 100%; font-weight: 600; }
 /* The cards. One is as wide as the columns and the height allow; `--cols` and `--rows` come with the spread, those with -s are for a narrow page */
 .thoth-main { grid-area: main; min-width: 0; }
 .thoth-tabpanel { container-type: inline-size; }
@@ -136,7 +143,10 @@ html:has(.thoth-dialog:modal) { overflow: hidden; }
 .thoth-faces[data-turned] { transform: rotateY(180deg); }
 .thoth-faces[data-fresh] { transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) calc(var(--i) * 70ms); }
 @media (hover: hover) { .thoth-card:not(:disabled):hover img { box-shadow: 0 6px 18px rgb(0 0 0 / 0.4); } }
-@media (prefers-reduced-motion: reduce) { .thoth-faces[data-fresh] { transition: none; } }
+/* Shuffled: they are laid out anew */
+.thoth-card[data-dealt] { animation: thoth-deal 0.3s ease-out calc(var(--i) * 35ms) backwards; }
+@keyframes thoth-deal { from { opacity: 0; translate: 0 -16px; } }
+@media (prefers-reduced-motion: reduce) { .thoth-faces[data-fresh] { transition: none; } .thoth-card[data-dealt] { animation: none; } }
 .thoth-empty { display: grid; place-content: center; justify-items: center; gap: 18px; min-height: var(--thoth-high); color: var(--thoth-muted); text-align: center; text-wrap: balance; }
 .thoth-empty > img { width: 130px; height: auto; opacity: 0.35; }
 .thoth-empty > p { max-width: 20em; margin: 0; }
@@ -167,6 +177,7 @@ html:has(.thoth-dialog:modal) { overflow: hidden; }
 @media (orientation: portrait), (height > 500px) {
 @container (width < 700px) {
   .thoth-page { --thoth-high: max(300px, 100dvh - 234px); box-sizing: border-box; min-height: 100dvh; grid-template: "brand tools" 40px "side side" auto "main main" 1fr "do do" calc(64px + env(safe-area-inset-bottom)) / minmax(0, 1fr) auto; gap: 6px; padding: 6px 14px 0; }
+  .thoth-brand { min-width: 0; font-size: clamp(0.93em, 4.4cqi, 1.15em); white-space: nowrap; }
   .thoth-side { display: contents; }
   .thoth-spreads { grid-area: side; display: flex; gap: 6px; margin-inline: -14px; padding: 2px 14px; overflow-x: auto; scrollbar-width: none; }
   .thoth-spreads::-webkit-scrollbar { display: none; }
@@ -179,7 +190,11 @@ html:has(.thoth-dialog:modal) { overflow: hidden; }
   .thoth-place > p { font-size: 12px; }
   .thoth-text > button { width: 100%; }
   /* It can stick anywhere in the page, and ends in the row that is kept free for it */
-  .thoth-do { grid-area: 1 / 1 / -1 / -1; align-self: end; position: sticky; inset-block-end: 0; z-index: 1; margin: 0 -14px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--thoth-line); background: var(--thoth-raised); }
+  .thoth-do > .thoth-button:not(:first-child) { flex: none; padding-inline: clamp(9px, 3.4cqi, 13px); }
+  .thoth-do > :first-child { flex-basis: 0; }
+  /* Only the arrow: there is no room for its word */
+  .thoth-do .thoth-word { display: none; }
+  .thoth-do { grid-area: 1 / 1 / -1 / -1; align-self: end; flex-wrap: nowrap; position: sticky; inset-block-end: 0; z-index: 1; margin: 0 -14px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--thoth-line); background: var(--thoth-raised); }
   .thoth-view-in { grid-template: "card card" minmax(0, 1fr) "text text" auto "back on" auto / 1fr 1fr; padding: 56px 12px calc(14px + env(safe-area-inset-bottom)); row-gap: 6px; }
   .thoth-view-in > .thoth-button { width: 100%; }
 }
@@ -195,13 +210,14 @@ html:has(.thoth-dialog:modal) { overflow: hidden; }
   .thoth-spread { grid-template-columns: 1fr; justify-items: center; padding: 4px; }
   .thoth-spread > svg { width: 34px; height: 24px; }
   .thoth-spread > :is(span, small) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .thoth-do { grid-area: do; align-self: start; inset-block-start: 8px; flex-direction: column; margin: 0; padding: 0; }
-  .thoth-do > :first-child { flex: none; }
-  .thoth-do > .thoth-button { padding-inline: 6px; }
+  .thoth-do { grid-area: do; align-self: start; inset-block-start: 8px; flex-flow: column; margin: 0; padding: 0; }
+  .thoth-do > .thoth-button { flex: none; }
   .thoth-tabbar { grid-area: tabs; align-self: end; inset-block-end: calc(8px + env(safe-area-inset-bottom)); flex-direction: column-reverse; border: 0; }
   .thoth-tablist { flex: none; }
   .thoth-tablist > button { flex: 1; justify-content: center; min-height: 44px; padding-inline: 4px; }
-  .thoth-turn { justify-content: space-between; }
+  .thoth-turn { justify-content: space-between; max-width: 116px; }
+  /* Narrower when the numbers have more digits */
+  .thoth-turn > .thoth-button { flex: 0 1 44px; min-width: 24px; }
   .thoth-tabpanel { grid-area: panel; min-width: 0; padding: 0; }
   .thoth-cards { --gap: 12px; --row: 10px; --least: 72px; --under: 42px; grid-template-columns: repeat(var(--c), minmax(0, max(var(--card), 7em))); }
   .thoth-cards[data-wheel] { --c: 6; --r: 2; }

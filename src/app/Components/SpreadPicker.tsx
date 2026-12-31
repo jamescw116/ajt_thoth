@@ -3,13 +3,14 @@
 import { useEffect, useRef } from "react";
 
 import { SpreadKeys, Spreads, TSpread, TSpreadKey } from "../lib/spreads";
+import { useWords } from "../lib/words";
 
 /** How the cards of a spread lie, in small. */
 const Mini: React.FC<{ spread: TSpreadKey }> = ({ spread }) => {
-    const { names, cols, rows, fnAt }: TSpread = Spreads[spread];
+    const { cnt, cols, rows, fnAt }: TSpread = Spreads[spread];
     const cards: Array<[number, number]> = spread === "Free"
         ? [[0, 0], [1, 0]]
-        : names.map((_, i) => fnAt?.(i) ?? [i % cols, Math.floor(i / cols)]);
+        : Array.from({ length: cnt }, (_, i) => fnAt?.(i) ?? [i % cols, Math.floor(i / cols)]);
     const [w, h] = spread === "Free" ? [3, 1] : [cols, rows];
     // A row of the houses is half a card high
     const high = fnAt ? 4.5 : 9;
@@ -24,6 +25,7 @@ const SpreadPicker: React.FC<{
     value: TSpreadKey
     , fnOnChange: (spread: TSpreadKey) => void
 }> = ({ value, fnOnChange }) => {
+    const words = useWords();
     const ref = useRef<HTMLFieldSetElement>(null);
 
     // On a phone they slide, across or down, and the chosen one should be seen
@@ -44,13 +46,13 @@ const SpreadPicker: React.FC<{
     }, [value]);
 
     return <fieldset ref={ref} className="thoth-spreads">
-        <legend className="thoth-hidden">Spread</legend>
+        <legend className="thoth-hidden">{words.spread}</legend>
         {SpreadKeys.map((key) => (
             <label key={key} className="thoth-spread">
                 <input type="radio" name="spread" checked={key === value} onChange={() => fnOnChange(key)} />
                 <Mini spread={key} />
-                <span>{Spreads[key].title}</span>
-                <small>{key === "Free" ? "any" : Spreads[key].names.length}</small>
+                <span>{words.titles[key]}</span>
+                <small>{key === "Free" ? words.any : Spreads[key].cnt}</small>
             </label>
         ))}
     </fieldset>
