@@ -1,3 +1,5 @@
+import type { TDeckKey } from "./decks";
+
 export type TSpread = {
     cnt: number
     , cols: number
@@ -30,6 +32,8 @@ export const SpreadKeys = Object.keys(Spreads) as Array<TSpreadKey>;
 export type TReading = {
     id: number
     , spread: TSpreadKey
+    , kind: TDeckKey
+    // The cards of it, as they lie
     , deck: Array<number>
     , shown: boolean
     // How many cards are out in a free spread

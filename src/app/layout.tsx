@@ -3,7 +3,7 @@ import "./globals.css";
 import "./thoth.css";
 
 export const metadata: Metadata = {
-  title: "Ask James Tarot - Thoth",
+  title: "Ask James Tarot - Thoth and Rider",
   description: "Tarot Card Drawing Tool",
 };
 

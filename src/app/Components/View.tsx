@@ -3,19 +3,20 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 
-import { fnCardImg } from "../lib/cards";
+import { Decks, fnCardImg, TDeckKey } from "../lib/decks";
 import { TPlace, useWords } from "../lib/words";
 import Icon from "./Icon";
 
 /** One card, as large as it can be. A swipe or an arrow key goes to the next. */
 const View: React.FC<{
-    places: Array<TPlace>
+    kind: TDeckKey
+    , places: Array<TPlace>
     , idx: number
     , fnSetIdx: (idx: number | undefined) => void
-}> = ({ places, idx, fnSetIdx }) => {
+}> = ({ kind, places, idx, fnSetIdx }) => {
     const ref = useRef<HTMLDialogElement>(null);
     const from = useRef<{ x: number, y: number } | undefined>(undefined);
-    const { name, card, cardName } = places[idx];
+    const { name, card, reversed, fullName } = places[idx];
     const words = useWords();
 
     const fnGo = (step: number) => { if (places[idx + step]) { fnSetIdx(idx + step); } };
@@ -28,7 +29,7 @@ const View: React.FC<{
         return () => dialog?.close();
     }, []);
 
-    return <dialog ref={ref} className="thoth-view" tabIndex={-1} aria-label={`${name}: ${cardName}`}
+    return <dialog ref={ref} className="thoth-view" tabIndex={-1} aria-label={`${name}: ${fullName}`}
         onCancel={(e) => { e.preventDefault(); fnSetIdx(undefined); }}
         onKeyDown={(e) => { if (e.key === "ArrowLeft") { fnGo(-1); } if (e.key === "ArrowRight") { fnGo(1); } }}
         onTouchStart={(e) => { from.current = e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY } : undefined; }}
@@ -46,8 +47,10 @@ const View: React.FC<{
         }}
     >
         <div className="thoth-view-in" onClick={(e) => { if (!(e.target as HTMLElement).closest("button")) { fnSetIdx(undefined); } }}>
-            <Image src={fnCardImg(card)} alt="" width={344} height={512} unoptimized priority />
-            <p aria-live="polite"><b>{name}</b><span>{cardName}</span></p>
+            <Image src={fnCardImg(kind, card)} alt="" width={Decks[kind].width} height={Decks[kind].height} unoptimized priority
+                data-reversed={reversed ? "" : undefined}
+            />
+            <p aria-live="polite"><b>{name}</b><span>{fullName}</span></p>
             {places.length > 1 && <>
                 <button type="button" data-to="back" className="thoth-button thoth-button-quiet thoth-lg" aria-label={words.previousCard}
                     disabled={idx === 0} onClick={() => fnGo(-1)}

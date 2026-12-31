@@ -1,4 +1,4 @@
-import { CardCnt } from "./cards";
+import { Decks, TDeckKey } from "./decks";
 
 const fnShuffleRiffle = (oDeck: Array<number>): Array<number> => {
     const dkLenDec = Math.floor(oDeck.length / 10);
@@ -37,13 +37,16 @@ const fnShuffleRiffle = (oDeck: Array<number>): Array<number> => {
     return nDeck;
 }
 
-const fnShuffleOverhand = (oDeck: Array<number>): Array<number> => {
+// With `turn`, every second time or so the cards in the hand are turned round before they go under the others.
+// The riffles between spread them, so in the end each card is reversed as often as not, whatever the others are
+const fnShuffleOverhand = (oDeck: Array<number>, turn: boolean): Array<number> => {
     const cutAt = Math.floor(Math.random() * oDeck.length);
+    const hand = oDeck.slice(0, cutAt);
 
-    return oDeck.slice(cutAt).concat(oDeck.slice(0, cutAt));
+    return oDeck.slice(cutAt).concat(turn && Math.random() < 0.5 ? hand.map((card) => -card) : hand);
 }
 
-export const fnShuffle = (oDeck: Array<number>, riffle: number = 10, overhand: number = 5, overall: number = 10): Array<number> => {
+export const fnShuffle = (oDeck: Array<number>, turn: boolean, riffle: number = 10, overhand: number = 5, overall: number = 10): Array<number> => {
     let nDeck = [...oDeck];
 
     for (let i = 0; i < overall; i++) {
@@ -52,11 +55,13 @@ export const fnShuffle = (oDeck: Array<number>, riffle: number = 10, overhand: n
         }
 
         for (let k = 0; k < overhand; k++) {
-            nDeck = [...fnShuffleOverhand(nDeck)];
+            nDeck = [...fnShuffleOverhand(nDeck, turn)];
         }
     }
 
     return nDeck
 }
 
-export const fnNewDeck = (): Array<number> => fnShuffle(Array.from({ length: CardCnt }, (_, i) => i + 1));
+export const fnNewDeck = (kind: TDeckKey): Array<number> => (
+    fnShuffle(Array.from({ length: Decks[kind].cnt }, (_, i) => i + 1), Decks[kind].reversible)
+);
